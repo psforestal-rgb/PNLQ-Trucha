@@ -1,6 +1,6 @@
 // Guardado sin conexión del libro «La trucha arcoíris en el PN Los Quetzales».
 // Cambiar VERSION en cada publicación para que los teléfonos tomen la nueva copia.
-const VERSION = 'trucha-pnlq-v1';
+const VERSION = 'trucha-pnlq-v2';
 const ARCHIVOS = ['./', './index.html', './manifest.webmanifest', './icono-192.png', './icono-512.png',
   './icono-maskable-512.png', './apple-touch-icon.png'];
 
@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   const base = new URL(self.registration.scope);
   if (url.origin !== base.origin || !url.pathname.startsWith(base.pathname)) return; // enlaces externos: red normal
-  const esPagina = req.mode === 'navigate';
+  const esPagina = req.mode === 'navigate' && (url.pathname === base.pathname || url.pathname === base.pathname + 'index.html');
   e.respondWith(caches.open(VERSION).then(async c => {
     const clave = esPagina ? './index.html' : req;
     const guardado = await c.match(clave, { ignoreSearch: true });
@@ -31,7 +31,7 @@ self.addEventListener('fetch', e => {
     if (guardado) { e.waitUntil(red); return guardado; }
     const r = await red;
     if (r) return r;
-    const pagina = esPagina ? await c.match('./index.html') : null;
+    const pagina = req.mode === 'navigate' ? await c.match('./index.html') : null;
     return pagina || Response.error();
   }));
 });
