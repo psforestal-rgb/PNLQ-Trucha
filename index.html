@@ -352,8 +352,7 @@ font:600 14.5px/1.4 "Sofia Sans",system-ui,sans-serif;box-shadow:0 6px 20px rgba
 .navflot[hidden],.accion[hidden]{display:none}
 
 @media (min-width:760px){.fig{margin:32px 0}.portada .foto{margin:0 0 20px}figcaption{padding:10px 0 0}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+html{scroll-behavior:auto}
 </style>
 <script>try{var a=JSON.parse(localStorage.getItem("trucha-ajustes")||"{}"),m={claro:"light",oscuro:"dark",sepia:"sepia"};if(m[a.tema])document.documentElement.dataset.theme=m[a.tema];if(a.letra>=14&&a.letra<=26)document.documentElement.style.setProperty("--fs",a.letra+"px")}catch(e){}</script>
 <meta name="robots" content="noindex, nofollow, noarchive">
@@ -1579,7 +1578,7 @@ font:600 14.5px/1.4 "Sofia Sans",system-ui,sans-serif;box-shadow:0 6px 20px rgba
     if (cajon.classList.contains('abierto')) { cajon.classList.remove('abierto'); return; }
     const st = e.state;
     if (st && typeof st.y === 'number') {
-      requestAnimationFrame(() => { if (Math.abs(window.scrollY - st.y) > 2) window.scrollTo({ top: st.y }); });
+      requestAnimationFrame(() => { if (Math.abs(window.scrollY - st.y) > 2) window.scrollTo({ top: st.y , behavior: 'instant' }); });
       quitarVuelta();
     }
   });
@@ -1625,7 +1624,7 @@ font:600 14.5px/1.4 "Sofia Sans",system-ui,sans-serif;box-shadow:0 6px 20px rgba
   };
   const vecinas = () => { const i = idxActual(); return { ant: i > 0 ? secs[i - 1] : null, sig: secs[i + 1] || null }; };
   const posicionar = el => {
-    window.scrollTo({ top: Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - ALTO - 8)) });
+    window.scrollTo({ top: Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - ALTO - 8)), behavior: 'instant' });
   };
   const etiquetaVuelta = () => {
     const { h1, h2 } = posicionActual();
@@ -2150,7 +2149,7 @@ font:600 14.5px/1.4 "Sofia Sans",system-ui,sans-serif;box-shadow:0 6px 20px rgba
       if (el) el.scrollIntoView({ block: 'center' });
       try { history.replaceState(estadoConY(), '', '#' + o.id); } catch (e) {}
     } else {
-      window.scrollTo({ top: o.y });
+      window.scrollTo({ top: o.y , behavior: 'instant' });
     }
   });
   $('#volver-x').addEventListener('click', quitarVuelta);
