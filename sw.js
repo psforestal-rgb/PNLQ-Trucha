@@ -1,6 +1,6 @@
 // Guardado sin conexión del libro «La trucha arcoíris en el PN Los Quetzales».
 // Cambiar VERSION en cada publicación para que los teléfonos tomen la nueva copia.
-const VERSION = 'trucha-pnlq-v7';
+const VERSION = 'trucha-pnlq-v8';
 const ARCHIVOS = [
   "./index.html",
   "./manifest.webmanifest",
@@ -50,7 +50,8 @@ const ARCHIVOS = [
 ];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
+  // cache: 'reload' evita que una copia vieja guardada por el navegador entre en la versión nueva
+  e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {
