@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es-CR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow"><title>Reparar el libro guardado</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;margin:0;padding:24px;max-width:640px;color:#1b2b25}
+h1{font-size:22px;color:#1f4d3e}a.b{display:inline-block;margin-top:16px;padding:12px 18px;border-radius:10px;background:#1f4d3e;color:#fff;text-decoration:none;font-weight:600}</style>
+</head><body><h1>Reparar el libro guardado</h1>
+<p id="estado">Borrando la copia guardada de este navegador…</p>
+<p>Los marcadores, las notas y los ajustes no se borran.</p>
+<a class="b" href="./">Abrir el libro</a>
+<script>
+(async () => {
+  const e = document.getElementById('estado');
+  try {
+    if ('serviceWorker' in navigator) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    if (self.caches) for (const k of await caches.keys()) if (k.startsWith('trucha-pnlq-')) await caches.delete(k);
+    e.textContent = 'Listo: se borró la copia guardada. Toque «Abrir el libro»; la primera vez puede tardar unos segundos en descargarse.';
+  } catch (x) { e.textContent = 'No se pudo borrar la copia guardada: ' + x.message; }
+})();
+</script></body></html>
