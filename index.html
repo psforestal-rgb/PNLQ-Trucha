@@ -208,13 +208,16 @@ min-height:44px;display:flex;align-items:center}
 .toc li{margin:0}
 .toc>li{border-bottom:1px solid var(--line)}
 .toc a{display:block;padding:11px 4px;text-decoration:none;color:var(--ink);line-height:1.3}
-.toc summary{list-style:none;display:flex;align-items:center;cursor:pointer}
-.toc summary::-webkit-details-marker{display:none}
-.toc summary::after{content:"+";font:700 22px/1 "Sofia Sans",sans-serif;color:var(--accent);padding:0 8px}
-.toc details[open] summary::after{content:"−"}
-.toc summary a{flex:1;font-weight:700}
+.toc .fila{display:flex;align-items:stretch;border-radius:8px}
+.toc .fila a{flex:1;font-weight:700}
+.toc .desplegar{flex:0 0 52px;min-height:44px;border:0;border-left:1px solid var(--line);background:transparent;
+color:var(--accent);font:700 22px/1 "Sofia Sans",system-ui,sans-serif;cursor:pointer;padding:0}
+.toc .desplegar span{display:inline-block;transition:transform .15s}
+.toc .desplegar[aria-expanded=true] span{transform:rotate(180deg)}
 .toc ol{list-style:none;padding:0 0 8px 14px;margin:0}
-.toc ol a{font-size:15px;padding:8px 4px;color:var(--soft)}
+.toc ol[hidden]{display:none}
+.toc ol a{font-size:15px;padding:10px 6px;color:var(--soft)}
+.toc li.oculto{display:none}
 .cajon{position:fixed;inset:0;z-index:40;display:none}
 .cajon.abierto{display:block}
 .cajon .velo{position:absolute;inset:0;background:rgba(0,0,0,.45)}
@@ -224,10 +227,13 @@ padding:calc(12px + env(safe-area-inset-top)) 16px 40px;box-shadow:0 0 30px rgba
 .cajon .cab b{font:800 20px/1.2 "Sofia Sans",system-ui,sans-serif}
 .cerrar{font:600 15px/1 "Sofia Sans",system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:8px;
 border:1px solid var(--line);background:var(--tint);color:var(--ink);cursor:pointer}
-.volver{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:none;
-font:700 15px/1 "Sofia Sans",system-ui,sans-serif;min-height:48px;padding:0 18px;border-radius:24px;border:0;
-background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer}
-.volver.ver{display:inline-flex;align-items:center}
+.volver{position:fixed;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:30;display:none;align-items:center;gap:6px;
+max-width:calc(100vw - 24px)}
+.volver.ver{display:flex}
+.volver button{font:700 15px/1.15 "Sofia Sans",system-ui,sans-serif;min-height:48px;padding:0 16px;border-radius:24px;border:0;
+background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;text-align:left}
+.volver button.x{flex:0 0 40px;min-height:40px;padding:0;border-radius:20px;background:var(--band);color:var(--band-ink);font-size:15px;text-align:center}
+body.con-lector .volver{bottom:calc(128px + env(safe-area-inset-bottom))}
 .visor{position:fixed;inset:0;z-index:50;background:rgba(5,10,8,.96);display:none;flex-direction:column}
 .visor.abierto{display:flex}
 .visor .cab{display:flex;justify-content:space-between;align-items:center;gap:8px;
@@ -260,7 +266,30 @@ text-indent:0;vertical-align:middle;white-space:nowrap}
 border-bottom:3px solid transparent;background:transparent;color:var(--soft);cursor:pointer}
 .pestanas button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
 .pestanas .n{display:inline-block;min-width:1.6em;margin-left:4px;padding:1px 5px;border-radius:10px;background:var(--tint);font-size:12px}
-.toc .actual > a,.toc .actual > details > summary a{color:var(--accent)}
+.toc li.actual > .fila > a,.toc ol li.actual > a{color:var(--accent)}
+.toc li.aqui > .fila,.toc ol li.aqui > a{background:var(--tint);border-radius:8px}
+.toc li.aqui > .fila > a::after,.toc ol li.aqui > a::after{content:" · está aquí";font:700 12px/1 "Sofia Sans",system-ui,sans-serif;
+color:var(--accent);white-space:nowrap}
+.cajon .velo{touch-action:none}
+.cajon nav{overscroll-behavior:contain}
+.cajon nav.modo-indice{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
+.modo-indice #pane-indice{flex:1;min-height:0;display:flex;flex-direction:column}
+.toc-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;margin:0 -16px;padding:0 16px calc(40px + env(safe-area-inset-bottom))}
+.aqui-caja{background:var(--tint);border-radius:10px;padding:8px 10px 10px;margin:0 0 8px}
+.aqui-caja .lugar{font:600 15px/1.3 "Sofia Sans",system-ui,sans-serif;margin:0 0 8px;color:var(--ink);
+display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.aqui-caja .et{font-weight:800;color:var(--accent)}
+.vecinas{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vecinas button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;text-align:left;
+min-height:52px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.vecinas button.sig{align-items:flex-end;text-align:right}
+.vecinas button:disabled{opacity:.4;cursor:default}
+.vecinas .d{font:800 13.5px/1.2 "Sofia Sans",system-ui,sans-serif;color:var(--accent)}
+.vecinas .t{font:500 13px/1.25 "Sofia Sans",system-ui,sans-serif;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.buscar-indice{margin:0 0 8px}
+.buscar-indice input{width:100%;font:500 16px/1.2 "Sofia Sans",system-ui,sans-serif;min-height:44px;padding:8px 12px;border-radius:8px;
+border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.sin-result{color:var(--soft);font-size:15px;margin:6px 4px 10px}
 .lista-anot{list-style:none;padding:0;margin:0}
 .lista-anot li{border-bottom:1px solid var(--line)}
 .item-anot{display:block;width:100%;text-align:left;background:transparent;border:0;color:var(--ink);padding:12px 4px;
@@ -338,7 +367,7 @@ font:600 14.5px/1.4 "Sofia Sans",system-ui,sans-serif;box-shadow:0 6px 20px rgba
 <header class="barra">
   <div class="barra-in">
     <button id="btn-indice" type="button" aria-controls="cajon">Índice</button>
-    <button class="cap-actual" id="cap-actual" type="button" title="Ver esta parte en el índice">Portada</button>
+    <button class="cap-actual" id="cap-actual" type="button" title="Abrir el índice en esta parte">Portada</button>
     <button class="icono" id="btn-leer" type="button" aria-label="Escuchar en voz alta" title="Escuchar en voz alta">🎧</button>
     <button class="icono" id="btn-marcas" type="button" aria-label="Marcadores y notas">★</button>
     <button class="icono" id="btn-ajustes" type="button" aria-label="Tema y tamaño de letra">Aa</button>
@@ -360,7 +389,7 @@ font:600 14.5px/1.4 "Sofia Sans",system-ui,sans-serif;box-shadow:0 6px 20px rgba
 </section>
 <main>
 <h2 id="indice-general">Índice</h2>
-<ol class='toc'><li><details><summary><a href='#presentacion'>Presentación</a></summary><ol><li><a href='#como-leer-las-marcas-de-verificacion'>Cómo leer las marcas de verificación</a></li><li><a href='#resumen-de-las-conclusiones'>Resumen de las conclusiones</a></li></ol></details></li><li><details><summary><a href='#capitulo-1-la-especie-biologia-requerimientos-y-expansion-mu'>Capítulo 1. La especie: biología, requerimientos y expansión mundial</a></summary><ol><li><a href='#1-1-identidad-de-la-especie-y-su-condicion-de-exotica'>1.1 Identidad de la especie y su condición de exótica</a></li><li><a href='#1-2-agua-fria-oxigeno-y-caudal'>1.2 Agua fría, oxígeno y caudal</a></li><li><a href='#1-3-reproduccion-y-ciclo-de-vida'>1.3 Reproducción y ciclo de vida</a></li><li><a href='#1-4-alimentacion'>1.4 Alimentación</a></li><li><a href='#1-5-una-especie-introducida-en-casi-todo-el-mundo'>1.5 Una especie introducida en casi todo el mundo</a></li></ol></details></li><li><details><summary><a href='#capitulo-2-historia-de-la-trucha-en-costa-rica-y-en-la-zona'>Capítulo 2. Historia de la trucha en Costa Rica y en la Zona de Los Santos</a></summary><ol><li><a href='#2-1-las-introducciones-de-1927-y-1928-y-la-naturalizacion'>2.1 Las introducciones de 1927 y 1928 y la naturalización</a></li><li><a href='#2-2-la-estacion-de-ojo-de-agua-y-la-institucionalidad-pesque'>2.2 La estación de Ojo de Agua y la institucionalidad pesquera</a></li><li><a href='#2-3-productores-fincas-y-produccion'>2.3 Productores, fincas y producción</a></li></ol></details></li><li><details><summary><a href='#capitulo-3-el-territorio-el-parque-las-reservas-y-sus-aguas'>Capítulo 3. El territorio: el parque, las reservas y sus aguas</a></summary><ol><li><a href='#3-1-el-parque-nacional-los-quetzales'>3.1 El Parque Nacional Los Quetzales</a></li><li><a href='#3-2-las-reservas-forestales-los-santos-y-rio-macho'>3.2 Las reservas forestales Los Santos y Río Macho</a></li><li><a href='#3-3-las-areas-de-conservacion-que-administran-el-territorio'>3.3 Las áreas de conservación que administran el territorio</a></li><li><a href='#3-4-las-aguas-de-altura-quebradas-rios-y-turberas'>3.4 Las aguas de altura: quebradas, ríos y turberas</a></li></ol></details></li><li><details><summary><a href='#capitulo-4-la-estacion-truchicola-ojo-de-agua-de-incopesca'>Capítulo 4. La Estación Truchícola Ojo de Agua de INCOPESCA</a></summary><ol><li><a href='#4-1-historia-de-la-estacion-desde-1988'>4.1 Historia de la estación desde 1988</a></li><li><a href='#4-2-el-terreno-y-su-ubicacion-dentro-del-parque'>4.2 El terreno y su ubicación dentro del parque</a></li><li><a href='#4-3-ovas-importadas-e-incubacion'>4.3 Ovas importadas e incubación</a></li><li><a href='#4-4-produccion-de-alevines'>4.4 Producción de alevines</a></li><li><a href='#4-5-tarifas-ingresos-costos-y-personal'>4.5 Tarifas, ingresos, costos y personal</a></li><li><a href='#4-6-la-auditoria-interna-y-el-registro-de-la-produccion'>4.6 La Auditoría Interna y el registro de la producción</a></li><li><a href='#4-7-los-productores-que-dependen-de-la-estacion'>4.7 Los productores que dependen de la estación</a></li><li><a href='#4-8-alternativas-de-abastecimiento-fuera-del-parque'>4.8 Alternativas de abastecimiento fuera del parque</a></li><li><a href='#4-9-el-aviso-desde-2018-y-la-discusion-del-cierre'>4.9 El aviso desde 2018 y la discusión del cierre</a></li></ol></details></li><li><details><summary><a href='#capitulo-5-evidencia-cientifica-sobre-los-efectos-de-la-truc'>Capítulo 5. Evidencia científica sobre los efectos de la trucha</a></summary><ol><li><a href='#5-1-naturalizacion-de-la-trucha-en-rios-de-montana-tropicale'>5.1 Naturalización de la trucha en ríos de montaña tropicales y templados</a></li><li><a href='#5-2-evidencia-de-costa-rica-la-estacion-y-el-alto-savegre'>5.2 Evidencia de Costa Rica: la estación y el alto Savegre</a></li><li><a href='#5-3-efectos-sobre-peces-nativos'>5.3 Efectos sobre peces nativos</a></li><li><a href='#5-4-efectos-sobre-invertebrados-acuaticos'>5.4 Efectos sobre invertebrados acuáticos</a></li><li><a href='#5-5-efectos-sobre-anfibios'>5.5 Efectos sobre anfibios</a></li><li><a href='#5-6-efectos-sobre-los-procesos-del-ecosistema-y-los-subsidio'>5.6 Efectos sobre los procesos del ecosistema y los subsidios hacia el bosque</a></li><li><a href='#5-7-efluentes-de-las-granjas-truchicolas'>5.7 Efluentes de las granjas truchícolas</a></li><li><a href='#5-8-la-estacion-como-fuente-de-propagulos-linajes-de-criader'>5.8 La estación como fuente de propágulos, linajes de criadero, patógenos y resistencias</a></li><li><a href='#5-9-captacion-de-agua-y-reduccion-del-caudal'>5.9 Captación de agua y reducción del caudal</a></li><li><a href='#5-10-clima-y-distribucion-termica-de-la-trucha'>5.10 Clima y distribución térmica de la trucha</a></li><li><a href='#5-11-erradicacion-control-y-recuperacion-de-la-fauna'>5.11 Erradicación, control y recuperación de la fauna</a></li><li><a href='#5-12-balance-de-la-evidencia-para-la-toma-de-decisiones'>5.12 Balance de la evidencia para la toma de decisiones</a></li></ol></details></li><li><details><summary><a href='#capitulo-6-marco-juridico'>Capítulo 6. Marco jurídico</a></summary><ol><li><a href='#6-1-la-ley-de-creacion-del-servicio-de-parques-nacionales-y'>6.1 La Ley de Creación del Servicio de Parques Nacionales y el decreto del PNLQ</a></li><li><a href='#6-2-la-ley-de-pesca-y-acuicultura-y-su-reglamento'>6.2 La Ley de Pesca y Acuicultura y su reglamento</a></li><li><a href='#6-3-ley-forestal-ley-organica-del-ambiente-ley-de-biodiversi'>6.3 Ley Forestal, Ley Orgánica del Ambiente, Ley de Biodiversidad y Ley de Aguas</a></li><li><a href='#6-4-la-ley-de-incopesca-la-ley-10963-y-la-condicion-de-espec'>6.4 La ley de INCOPESCA, la Ley 10963 y la condición de especie exótica</a></li><li><a href='#6-5-jurisprudencia-constitucional-y-pronunciamientos-de-la-p'>6.5 Jurisprudencia constitucional y pronunciamientos de la Procuraduría</a></li><li><a href='#6-6-calificacion-juridica-de-la-estacion-legal-tolerable-o-p'>6.6 Calificación jurídica de la estación: legal, tolerable o permisible</a></li><li><a href='#6-7-lo-que-falta-para-cerrar-el-analisis-juridico'>6.7 Lo que falta para cerrar el análisis jurídico</a></li></ol></details></li><li><details><summary><a href='#capitulo-7-opciones-de-decision-y-ruta-de-transicion'>Capítulo 7. Opciones de decisión y ruta de transición</a></summary><ol><li><a href='#7-1-decision-recomendada-sobre-la-estacion'>7.1 Decisión recomendada sobre la estación</a></li><li><a href='#7-2-cinco-opciones-de-decision-y-sus-consecuencias'>7.2 Cinco opciones de decisión y sus consecuencias</a></li><li><a href='#7-3-lo-que-puede-decirse-de-la-valoracion-economica'>7.3 Lo que puede decirse de la valoración económica</a></li><li><a href='#7-4-ruta-de-transicion-cese-ordenado-con-fecha-cierta-en-202'>7.4 Ruta de transición: cese ordenado con fecha cierta en 2027</a></li><li><a href='#7-5-prorrogas-y-consulta-a-la-procuraduria'>7.5 Prórrogas y consulta a la Procuraduría</a></li><li><a href='#7-6-que-podria-cambiar-estas-conclusiones'>7.6 Qué podría cambiar estas conclusiones</a></li></ol></details></li><li><details><summary><a href='#capitulo-8-dimension-economica-y-social'>Capítulo 8. Dimensión económica y social</a></summary><ol><li><a href='#8-1-la-estacion-tarifas-ingresos-costos-y-personal'>8.1 La estación: tarifas, ingresos, costos y personal</a></li><li><a href='#8-2-el-sector-truchicultor-produccion-valor-y-empleo'>8.2 El sector truchicultor: producción, valor y empleo</a></li><li><a href='#8-3-el-parque-presupuesto-visitacion-y-turismo'>8.3 El parque: presupuesto, visitación y turismo</a></li><li><a href='#8-4-parametros-oficiales-y-valores-de-referencia'>8.4 Parámetros oficiales y valores de referencia</a></li><li><a href='#8-5-como-deberia-hacerse-el-analisis-costo-beneficio'>8.5 Cómo debería hacerse el análisis costo-beneficio</a></li><li><a href='#8-6-las-reservas-forestales-seguir-como-hoy-o-regularizar'>8.6 Las reservas forestales: seguir como hoy o regularizar</a></li></ol></details></li><li><details><summary><a href='#capitulo-9-normas-tecnicas-para-la-truchicultura-en-las-rese'>Capítulo 9. Normas técnicas para la truchicultura en las reservas forestales</a></summary><ol><li><a href='#9-1-reglas-de-base'>9.1 Reglas de base</a></li><li><a href='#9-2-dos-condiciones-previas-la-tenencia-de-la-tierra-y-el-pl'>9.2 Dos condiciones previas: la tenencia de la tierra y el plan de manejo</a></li><li><a href='#9-3-productores-comerciales-lo-que-ya-exige-la-ley'>9.3 Productores comerciales: lo que ya exige la ley</a></li><li><a href='#9-4-productores-comerciales-lo-que-se-propone-como-buena-pra'>9.4 Productores comerciales: lo que se propone como buena práctica</a></li><li><a href='#9-5-centros-turisticos-con-estanques-de-pesca'>9.5 Centros turísticos con estanques de pesca</a></li><li><a href='#9-6-cria-para-consumo-personal-o-familiar'>9.6 Cría para consumo personal o familiar</a></li></ol></details></li><li><details><summary><a href='#capitulo-10-bioseguridad-y-sanidad-animal-en-incubadoras-y-g'>Capítulo 10. Bioseguridad y sanidad animal en incubadoras y granjas fuera del parque</a></summary><ol><li><a href='#10-1-lo-demostrado-lo-inferido-y-lo-propuesto'>10.1 Lo demostrado, lo inferido y lo propuesto</a></li><li><a href='#10-2-la-weissellosis-primer-registro-de-un-patogeno-emergent'>10.2 La weissellosis, primer registro de un patógeno emergente de la trucha en Costa Rica</a></li><li><a href='#10-3-lo-que-no-se-sabe-sobre-otros-patogenos'>10.3 Lo que no se sabe sobre otros patógenos</a></li><li><a href='#10-4-las-ovas-importadas-requisitos-de-importacion-y-desinfe'>10.4 Las ovas importadas: requisitos de importación y desinfección</a></li><li><a href='#10-5-cuarentena-y-bioseguridad-en-la-instalacion'>10.5 Cuarentena y bioseguridad en la instalación</a></li><li><a href='#10-6-propuesta-para-una-incubadora-sustituta-y-para-las-gran'>10.6 Propuesta para una incubadora sustituta y para las granjas de las reservas</a></li></ol></details></li><li><details><summary><a href='#capitulo-11-monitoreo-y-restauracion'>Capítulo 11. Monitoreo y restauración</a></summary><ol><li><a href='#11-1-para-que-monitorear'>11.1 Para qué monitorear</a></li><li><a href='#11-2-linea-base-y-diseno-antes-despues-control-impacto-asime'>11.2 Línea base y diseño antes-después-control-impacto asimétrico</a></li><li><a href='#11-3-indicadores-con-respaldo-experimental'>11.3 Indicadores con respaldo experimental</a></li><li><a href='#11-4-control-de-la-trucha-despues-del-cese'>11.4 Control de la trucha después del cese</a></li><li><a href='#11-5-recuperacion-esperable-reconversion-del-sitio-y-restaur'>11.5 Recuperación esperable, reconversión del sitio y restauración del cauce</a></li></ol></details></li><li><details><summary><a href='#capitulo-12-documentos-por-solicitar-vacios-de-informacion-y'>Capítulo 12. Documentos por solicitar, vacíos de información y datos sin respaldo</a></summary><ol><li><a href='#12-1-documentos-que-la-administracion-debe-solicitar-formalm'>12.1 Documentos que la administración debe solicitar formalmente</a></li><li><a href='#12-2-limitaciones-y-verificaciones-pendientes'>12.2 Limitaciones y verificaciones pendientes</a></li><li><a href='#12-3-cifras-y-citas-que-circulan-sin-respaldo'>12.3 Cifras y citas que circulan sin respaldo</a></li></ol></details></li><li><a href='#consideraciones-finales'>Consideraciones finales</a></li><li><a href='#glosario'>Glosario</a></li><li><details><summary><a href='#referencias'>Referencias</a></summary><ol><li><a href='#normas-costarricenses'>Normas costarricenses</a></li><li><a href='#jurisprudencia-y-pronunciamientos'>Jurisprudencia y pronunciamientos</a></li><li><a href='#documentos-institucionales'>Documentos institucionales</a></li><li><a href='#normas-y-estandares-internacionales'>Normas y estándares internacionales</a></li><li><a href='#literatura-cientifica-y-academica'>Literatura científica y académica</a></li><li><a href='#sitios-web-institucionales-prensa-y-divulgacion'>Sitios web institucionales, prensa y divulgación</a></li></ol></details></li><li><a href='#nota-sobre-el-uso-de-inteligencia-artificial'>Nota sobre el uso de inteligencia artificial</a></li></ol>
+<ol class='toc'><li class='cap'><div class='fila'><a href='#presentacion'>Presentación</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-g-0' aria-label='Ver u ocultar las secciones de Presentación'><span aria-hidden='true'>▾</span></button></div><ol id='toc-g-0' hidden><li><a href='#como-leer-las-marcas-de-verificacion'>Cómo leer las marcas de verificación</a></li><li><a href='#resumen-de-las-conclusiones'>Resumen de las conclusiones</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-1-la-especie-biologia-requerimientos-y-expansion-mu'>Capítulo 1. La especie: biología, requerimientos y expansión mundial</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-g-1' aria-label='Ver u ocultar las secciones de Capítulo 1. La especie: biología, requerimientos y expansión mundial'><span aria-hidden='true'>▾</span></button></div><ol id='toc-g-1' hidden><li><a href='#1-1-identidad-de-la-especie-y-su-condicion-de-exotica'>1.1 Identidad de la especie y su condición de exótica</a></li><li><a href='#1-2-agua-fria-oxigeno-y-caudal'>1.2 Agua fría, oxígeno y caudal</a></li><li><a href='#1-3-reproduccion-y-ciclo-de-vida'>1.3 Reproducción y ciclo de vida</a></li><li><a href='#1-4-alimentacion'>1.4 Alimentación</a></li><li><a href='#1-5-una-especie-introducida-en-casi-todo-el-mundo'>1.5 Una especie introducida en casi todo el mundo</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-2-historia-de-la-trucha-en-costa-rica-y-en-la-zona'>Capítulo 2. Historia de la trucha en Costa Rica y en la Zona de Los Santos</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-g-2' aria-label='Ver u ocultar las secciones de Capítulo 2. Historia de la trucha en Costa Rica y en la Zona de Los Santos'><span aria-hidden='true'>▾</span></button></div><ol id='toc-g-2' hidden><li><a href='#2-1-las-introducciones-de-1927-y-1928-y-la-naturalizacion'>2.1 Las introducciones de 1927 y 1928 y la naturalización</a></li><li><a href='#2-2-la-estacion-de-ojo-de-agua-y-la-institucionalidad-pesque'>2.2 La estación de Ojo de Agua y la institucionalidad pesquera</a></li><li><a href='#2-3-productores-fincas-y-produccion'>2.3 Productores, fincas y producción</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-3-el-territorio-el-parque-las-reservas-y-sus-aguas'>Capítulo 3. El territorio: el parque, las reservas y sus aguas</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-g-3' aria-label='Ver u ocultar las secciones de Capítulo 3. El territorio: el parque, las reservas y sus aguas'><span aria-hidden='true'>▾</span></button></div><ol id='toc-g-3' hidden><li><a href='#3-1-el-parque-nacional-los-quetzales'>3.1 El Parque Nacional Los Quetzales</a></li><li><a href='#3-2-las-reservas-forestales-los-santos-y-rio-macho'>3.2 Las reservas forestales Los Santos y Río Macho</a></li><li><a href='#3-3-las-areas-de-conservacion-que-administran-el-territorio'>3.3 Las áreas de conservación que administran el territorio</a></li><li><a href='#3-4-las-aguas-de-altura-quebradas-rios-y-turberas'>3.4 Las aguas de altura: quebradas, ríos y turberas</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-4-la-estacion-truchicola-ojo-de-agua-de-incopesca'>Capítulo 4. La Estación Truchícola Ojo de Agua de INCOPESCA</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-g-4' aria-label='Ver u ocultar las secciones de Capítulo 4. La Estación Truchícola Ojo de Agua de INCOPESCA'><span aria-hidden='true'>▾</span></button></div><ol id='toc-g-4' hidden><li><a href='#4-1-historia-de-la-estacion-desde-1988'>4.1 Historia de la estación desde 1988</a></li><li><a href='#4-2-el-terreno-y-su-ubicacion-dentro-del-parque'>4.2 El terreno y su ubicación dentro del parque</a></li><li><a href='#4-3-ovas-importadas-e-incubacion'>4.3 Ovas importadas e incubación</a></li><li><a href='#4-4-produccion-de-alevines'>4.4 Producción de alevines</a></li><li><a href='#4-5-tarifas-ingresos-costos-y-personal'>4.5 Tarifas, ingresos, costos y personal</a></li><li><a href='#4-6-la-auditoria-interna-y-el-registro-de-la-produccion'>4.6 La Auditoría Interna y el registro de la producción</a></li><li><a href='#4-7-los-productores-que-dependen-de-la-estacion'>4.7 Los productores que dependen de la estación</a></li><li><a href='#4-8-alternativas-de-abastecimiento-fuera-del-parque'>4.8 Alternativas de abastecimiento fuera del parque</a></li><li><a href='#4-9-el-aviso-desde-2018-y-la-discusion-del-cierre'>4.9 El aviso desde 2018 y la discusión del cierre</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-5-evidencia-cientifica-sobre-los-efectos-de-la-truc'>Capítulo 5. Evidencia científica sobre los efectos de la trucha</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-g-5' aria-label='Ver u ocultar las secciones de Capítulo 5. Evidencia científica sobre los efectos de la trucha'><span aria-hidden='true'>▾</span></button></div><ol id='toc-g-5' hidden><li><a href='#5-1-naturalizacion-de-la-trucha-en-rios-de-montana-tropicale'>5.1 Naturalización de la trucha en ríos de montaña tropicales y templados</a></li><li><a href='#5-2-evidencia-de-costa-rica-la-estacion-y-el-alto-savegre'>5.2 Evidencia de Costa Rica: la estación y el alto Savegre</a></li><li><a href='#5-3-efectos-sobre-peces-nativos'>5.3 Efectos sobre peces nativos</a></li><li><a href='#5-4-efectos-sobre-invertebrados-acuaticos'>5.4 Efectos sobre invertebrados acuáticos</a></li><li><a href='#5-5-efectos-sobre-anfibios'>5.5 Efectos sobre anfibios</a></li><li><a href='#5-6-efectos-sobre-los-procesos-del-ecosistema-y-los-subsidio'>5.6 Efectos sobre los procesos del ecosistema y los subsidios hacia el bosque</a></li><li><a href='#5-7-efluentes-de-las-granjas-truchicolas'>5.7 Efluentes de las granjas truchícolas</a></li><li><a href='#5-8-la-estacion-como-fuente-de-propagulos-linajes-de-criader'>5.8 La estación como fuente de propágulos, linajes de criadero, patógenos y resistencias</a></li><li><a href='#5-9-captacion-de-agua-y-reduccion-del-caudal'>5.9 Captación de agua y reducción del caudal</a></li><li><a href='#5-10-clima-y-distribucion-termica-de-la-trucha'>5.10 Clima y distribución térmica de la trucha</a></li><li><a href='#5-11-erradicacion-control-y-recuperacion-de-la-fauna'>5.11 Erradicación, control y recuperación de la fauna</a></li><li><a href='#5-12-balance-de-la-evidencia-para-la-toma-de-decisiones'>5.12 Balance de la evidencia para la toma de decisiones</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-6-marco-juridico'>Capítulo 6. Marco jurídico</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-g-6' aria-label='Ver u ocultar las secciones de Capítulo 6. Marco jurídico'><span aria-hidden='true'>▾</span></button></div><ol id='toc-g-6' hidden><li><a href='#6-1-la-ley-de-creacion-del-servicio-de-parques-nacionales-y'>6.1 La Ley de Creación del Servicio de Parques Nacionales y el decreto del PNLQ</a></li><li><a href='#6-2-la-ley-de-pesca-y-acuicultura-y-su-reglamento'>6.2 La Ley de Pesca y Acuicultura y su reglamento</a></li><li><a href='#6-3-ley-forestal-ley-organica-del-ambiente-ley-de-biodiversi'>6.3 Ley Forestal, Ley Orgánica del Ambiente, Ley de Biodiversidad y Ley de Aguas</a></li><li><a href='#6-4-la-ley-de-incopesca-la-ley-10963-y-la-condicion-de-espec'>6.4 La ley de INCOPESCA, la Ley 10963 y la condición de especie exótica</a></li><li><a href='#6-5-jurisprudencia-constitucional-y-pronunciamientos-de-la-p'>6.5 Jurisprudencia constitucional y pronunciamientos de la Procuraduría</a></li><li><a href='#6-6-calificacion-juridica-de-la-estacion-legal-tolerable-o-p'>6.6 Calificación jurídica de la estación: legal, tolerable o permisible</a></li><li><a href='#6-7-lo-que-falta-para-cerrar-el-analisis-juridico'>6.7 Lo que falta para cerrar el análisis jurídico</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-7-opciones-de-decision-y-ruta-de-transicion'>Capítulo 7. Opciones de decisión y ruta de transición</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-g-7' aria-label='Ver u ocultar las secciones de Capítulo 7. Opciones de decisión y ruta de transición'><span aria-hidden='true'>▾</span></button></div><ol id='toc-g-7' hidden><li><a href='#7-1-decision-recomendada-sobre-la-estacion'>7.1 Decisión recomendada sobre la estación</a></li><li><a href='#7-2-cinco-opciones-de-decision-y-sus-consecuencias'>7.2 Cinco opciones de decisión y sus consecuencias</a></li><li><a href='#7-3-lo-que-puede-decirse-de-la-valoracion-economica'>7.3 Lo que puede decirse de la valoración económica</a></li><li><a href='#7-4-ruta-de-transicion-cese-ordenado-con-fecha-cierta-en-202'>7.4 Ruta de transición: cese ordenado con fecha cierta en 2027</a></li><li><a href='#7-5-prorrogas-y-consulta-a-la-procuraduria'>7.5 Prórrogas y consulta a la Procuraduría</a></li><li><a href='#7-6-que-podria-cambiar-estas-conclusiones'>7.6 Qué podría cambiar estas conclusiones</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-8-dimension-economica-y-social'>Capítulo 8. Dimensión económica y social</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-g-8' aria-label='Ver u ocultar las secciones de Capítulo 8. Dimensión económica y social'><span aria-hidden='true'>▾</span></button></div><ol id='toc-g-8' hidden><li><a href='#8-1-la-estacion-tarifas-ingresos-costos-y-personal'>8.1 La estación: tarifas, ingresos, costos y personal</a></li><li><a href='#8-2-el-sector-truchicultor-produccion-valor-y-empleo'>8.2 El sector truchicultor: producción, valor y empleo</a></li><li><a href='#8-3-el-parque-presupuesto-visitacion-y-turismo'>8.3 El parque: presupuesto, visitación y turismo</a></li><li><a href='#8-4-parametros-oficiales-y-valores-de-referencia'>8.4 Parámetros oficiales y valores de referencia</a></li><li><a href='#8-5-como-deberia-hacerse-el-analisis-costo-beneficio'>8.5 Cómo debería hacerse el análisis costo-beneficio</a></li><li><a href='#8-6-las-reservas-forestales-seguir-como-hoy-o-regularizar'>8.6 Las reservas forestales: seguir como hoy o regularizar</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-9-normas-tecnicas-para-la-truchicultura-en-las-rese'>Capítulo 9. Normas técnicas para la truchicultura en las reservas forestales</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-g-9' aria-label='Ver u ocultar las secciones de Capítulo 9. Normas técnicas para la truchicultura en las reservas forestales'><span aria-hidden='true'>▾</span></button></div><ol id='toc-g-9' hidden><li><a href='#9-1-reglas-de-base'>9.1 Reglas de base</a></li><li><a href='#9-2-dos-condiciones-previas-la-tenencia-de-la-tierra-y-el-pl'>9.2 Dos condiciones previas: la tenencia de la tierra y el plan de manejo</a></li><li><a href='#9-3-productores-comerciales-lo-que-ya-exige-la-ley'>9.3 Productores comerciales: lo que ya exige la ley</a></li><li><a href='#9-4-productores-comerciales-lo-que-se-propone-como-buena-pra'>9.4 Productores comerciales: lo que se propone como buena práctica</a></li><li><a href='#9-5-centros-turisticos-con-estanques-de-pesca'>9.5 Centros turísticos con estanques de pesca</a></li><li><a href='#9-6-cria-para-consumo-personal-o-familiar'>9.6 Cría para consumo personal o familiar</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-10-bioseguridad-y-sanidad-animal-en-incubadoras-y-g'>Capítulo 10. Bioseguridad y sanidad animal en incubadoras y granjas fuera del parque</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-g-10' aria-label='Ver u ocultar las secciones de Capítulo 10. Bioseguridad y sanidad animal en incubadoras y granjas fuera del parque'><span aria-hidden='true'>▾</span></button></div><ol id='toc-g-10' hidden><li><a href='#10-1-lo-demostrado-lo-inferido-y-lo-propuesto'>10.1 Lo demostrado, lo inferido y lo propuesto</a></li><li><a href='#10-2-la-weissellosis-primer-registro-de-un-patogeno-emergent'>10.2 La weissellosis, primer registro de un patógeno emergente de la trucha en Costa Rica</a></li><li><a href='#10-3-lo-que-no-se-sabe-sobre-otros-patogenos'>10.3 Lo que no se sabe sobre otros patógenos</a></li><li><a href='#10-4-las-ovas-importadas-requisitos-de-importacion-y-desinfe'>10.4 Las ovas importadas: requisitos de importación y desinfección</a></li><li><a href='#10-5-cuarentena-y-bioseguridad-en-la-instalacion'>10.5 Cuarentena y bioseguridad en la instalación</a></li><li><a href='#10-6-propuesta-para-una-incubadora-sustituta-y-para-las-gran'>10.6 Propuesta para una incubadora sustituta y para las granjas de las reservas</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-11-monitoreo-y-restauracion'>Capítulo 11. Monitoreo y restauración</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-g-11' aria-label='Ver u ocultar las secciones de Capítulo 11. Monitoreo y restauración'><span aria-hidden='true'>▾</span></button></div><ol id='toc-g-11' hidden><li><a href='#11-1-para-que-monitorear'>11.1 Para qué monitorear</a></li><li><a href='#11-2-linea-base-y-diseno-antes-despues-control-impacto-asime'>11.2 Línea base y diseño antes-después-control-impacto asimétrico</a></li><li><a href='#11-3-indicadores-con-respaldo-experimental'>11.3 Indicadores con respaldo experimental</a></li><li><a href='#11-4-control-de-la-trucha-despues-del-cese'>11.4 Control de la trucha después del cese</a></li><li><a href='#11-5-recuperacion-esperable-reconversion-del-sitio-y-restaur'>11.5 Recuperación esperable, reconversión del sitio y restauración del cauce</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-12-documentos-por-solicitar-vacios-de-informacion-y'>Capítulo 12. Documentos por solicitar, vacíos de información y datos sin respaldo</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-g-12' aria-label='Ver u ocultar las secciones de Capítulo 12. Documentos por solicitar, vacíos de información y datos sin respaldo'><span aria-hidden='true'>▾</span></button></div><ol id='toc-g-12' hidden><li><a href='#12-1-documentos-que-la-administracion-debe-solicitar-formalm'>12.1 Documentos que la administración debe solicitar formalmente</a></li><li><a href='#12-2-limitaciones-y-verificaciones-pendientes'>12.2 Limitaciones y verificaciones pendientes</a></li><li><a href='#12-3-cifras-y-citas-que-circulan-sin-respaldo'>12.3 Cifras y citas que circulan sin respaldo</a></li></ol></li><li class='cap'><div class='fila'><a href='#consideraciones-finales'>Consideraciones finales</a></div></li><li class='cap'><div class='fila'><a href='#glosario'>Glosario</a></div></li><li class='cap'><div class='fila'><a href='#referencias'>Referencias</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-g-15' aria-label='Ver u ocultar las secciones de Referencias'><span aria-hidden='true'>▾</span></button></div><ol id='toc-g-15' hidden><li><a href='#normas-costarricenses'>Normas costarricenses</a></li><li><a href='#jurisprudencia-y-pronunciamientos'>Jurisprudencia y pronunciamientos</a></li><li><a href='#documentos-institucionales'>Documentos institucionales</a></li><li><a href='#normas-y-estandares-internacionales'>Normas y estándares internacionales</a></li><li><a href='#literatura-cientifica-y-academica'>Literatura científica y académica</a></li><li><a href='#sitios-web-institucionales-prensa-y-divulgacion'>Sitios web institucionales, prensa y divulgación</a></li></ol></li><li class='cap'><div class='fila'><a href='#nota-sobre-el-uso-de-inteligencia-artificial'>Nota sobre el uso de inteligencia artificial</a></div></li></ol>
 
 
 
@@ -1153,7 +1182,18 @@ font:600 14.5px/1.4 "Sofia Sans",system-ui,sans-serif;box-shadow:0 6px 20px rgba
       <button role="tab" type="button" id="tab-marcas" aria-controls="pane-marcas" aria-selected="false">Marcadores<span class="n" id="n-marcas">0</span></button>
       <button role="tab" type="button" id="tab-notas" aria-controls="pane-notas" aria-selected="false">Notas<span class="n" id="n-notas">0</span></button>
     </div>
-    <div id="pane-indice" role="tabpanel" aria-labelledby="tab-indice"><ol class='toc'><li><details><summary><a href='#presentacion'>Presentación</a></summary><ol><li><a href='#como-leer-las-marcas-de-verificacion'>Cómo leer las marcas de verificación</a></li><li><a href='#resumen-de-las-conclusiones'>Resumen de las conclusiones</a></li></ol></details></li><li><details><summary><a href='#capitulo-1-la-especie-biologia-requerimientos-y-expansion-mu'>Capítulo 1. La especie: biología, requerimientos y expansión mundial</a></summary><ol><li><a href='#1-1-identidad-de-la-especie-y-su-condicion-de-exotica'>1.1 Identidad de la especie y su condición de exótica</a></li><li><a href='#1-2-agua-fria-oxigeno-y-caudal'>1.2 Agua fría, oxígeno y caudal</a></li><li><a href='#1-3-reproduccion-y-ciclo-de-vida'>1.3 Reproducción y ciclo de vida</a></li><li><a href='#1-4-alimentacion'>1.4 Alimentación</a></li><li><a href='#1-5-una-especie-introducida-en-casi-todo-el-mundo'>1.5 Una especie introducida en casi todo el mundo</a></li></ol></details></li><li><details><summary><a href='#capitulo-2-historia-de-la-trucha-en-costa-rica-y-en-la-zona'>Capítulo 2. Historia de la trucha en Costa Rica y en la Zona de Los Santos</a></summary><ol><li><a href='#2-1-las-introducciones-de-1927-y-1928-y-la-naturalizacion'>2.1 Las introducciones de 1927 y 1928 y la naturalización</a></li><li><a href='#2-2-la-estacion-de-ojo-de-agua-y-la-institucionalidad-pesque'>2.2 La estación de Ojo de Agua y la institucionalidad pesquera</a></li><li><a href='#2-3-productores-fincas-y-produccion'>2.3 Productores, fincas y producción</a></li></ol></details></li><li><details><summary><a href='#capitulo-3-el-territorio-el-parque-las-reservas-y-sus-aguas'>Capítulo 3. El territorio: el parque, las reservas y sus aguas</a></summary><ol><li><a href='#3-1-el-parque-nacional-los-quetzales'>3.1 El Parque Nacional Los Quetzales</a></li><li><a href='#3-2-las-reservas-forestales-los-santos-y-rio-macho'>3.2 Las reservas forestales Los Santos y Río Macho</a></li><li><a href='#3-3-las-areas-de-conservacion-que-administran-el-territorio'>3.3 Las áreas de conservación que administran el territorio</a></li><li><a href='#3-4-las-aguas-de-altura-quebradas-rios-y-turberas'>3.4 Las aguas de altura: quebradas, ríos y turberas</a></li></ol></details></li><li><details><summary><a href='#capitulo-4-la-estacion-truchicola-ojo-de-agua-de-incopesca'>Capítulo 4. La Estación Truchícola Ojo de Agua de INCOPESCA</a></summary><ol><li><a href='#4-1-historia-de-la-estacion-desde-1988'>4.1 Historia de la estación desde 1988</a></li><li><a href='#4-2-el-terreno-y-su-ubicacion-dentro-del-parque'>4.2 El terreno y su ubicación dentro del parque</a></li><li><a href='#4-3-ovas-importadas-e-incubacion'>4.3 Ovas importadas e incubación</a></li><li><a href='#4-4-produccion-de-alevines'>4.4 Producción de alevines</a></li><li><a href='#4-5-tarifas-ingresos-costos-y-personal'>4.5 Tarifas, ingresos, costos y personal</a></li><li><a href='#4-6-la-auditoria-interna-y-el-registro-de-la-produccion'>4.6 La Auditoría Interna y el registro de la producción</a></li><li><a href='#4-7-los-productores-que-dependen-de-la-estacion'>4.7 Los productores que dependen de la estación</a></li><li><a href='#4-8-alternativas-de-abastecimiento-fuera-del-parque'>4.8 Alternativas de abastecimiento fuera del parque</a></li><li><a href='#4-9-el-aviso-desde-2018-y-la-discusion-del-cierre'>4.9 El aviso desde 2018 y la discusión del cierre</a></li></ol></details></li><li><details><summary><a href='#capitulo-5-evidencia-cientifica-sobre-los-efectos-de-la-truc'>Capítulo 5. Evidencia científica sobre los efectos de la trucha</a></summary><ol><li><a href='#5-1-naturalizacion-de-la-trucha-en-rios-de-montana-tropicale'>5.1 Naturalización de la trucha en ríos de montaña tropicales y templados</a></li><li><a href='#5-2-evidencia-de-costa-rica-la-estacion-y-el-alto-savegre'>5.2 Evidencia de Costa Rica: la estación y el alto Savegre</a></li><li><a href='#5-3-efectos-sobre-peces-nativos'>5.3 Efectos sobre peces nativos</a></li><li><a href='#5-4-efectos-sobre-invertebrados-acuaticos'>5.4 Efectos sobre invertebrados acuáticos</a></li><li><a href='#5-5-efectos-sobre-anfibios'>5.5 Efectos sobre anfibios</a></li><li><a href='#5-6-efectos-sobre-los-procesos-del-ecosistema-y-los-subsidio'>5.6 Efectos sobre los procesos del ecosistema y los subsidios hacia el bosque</a></li><li><a href='#5-7-efluentes-de-las-granjas-truchicolas'>5.7 Efluentes de las granjas truchícolas</a></li><li><a href='#5-8-la-estacion-como-fuente-de-propagulos-linajes-de-criader'>5.8 La estación como fuente de propágulos, linajes de criadero, patógenos y resistencias</a></li><li><a href='#5-9-captacion-de-agua-y-reduccion-del-caudal'>5.9 Captación de agua y reducción del caudal</a></li><li><a href='#5-10-clima-y-distribucion-termica-de-la-trucha'>5.10 Clima y distribución térmica de la trucha</a></li><li><a href='#5-11-erradicacion-control-y-recuperacion-de-la-fauna'>5.11 Erradicación, control y recuperación de la fauna</a></li><li><a href='#5-12-balance-de-la-evidencia-para-la-toma-de-decisiones'>5.12 Balance de la evidencia para la toma de decisiones</a></li></ol></details></li><li><details><summary><a href='#capitulo-6-marco-juridico'>Capítulo 6. Marco jurídico</a></summary><ol><li><a href='#6-1-la-ley-de-creacion-del-servicio-de-parques-nacionales-y'>6.1 La Ley de Creación del Servicio de Parques Nacionales y el decreto del PNLQ</a></li><li><a href='#6-2-la-ley-de-pesca-y-acuicultura-y-su-reglamento'>6.2 La Ley de Pesca y Acuicultura y su reglamento</a></li><li><a href='#6-3-ley-forestal-ley-organica-del-ambiente-ley-de-biodiversi'>6.3 Ley Forestal, Ley Orgánica del Ambiente, Ley de Biodiversidad y Ley de Aguas</a></li><li><a href='#6-4-la-ley-de-incopesca-la-ley-10963-y-la-condicion-de-espec'>6.4 La ley de INCOPESCA, la Ley 10963 y la condición de especie exótica</a></li><li><a href='#6-5-jurisprudencia-constitucional-y-pronunciamientos-de-la-p'>6.5 Jurisprudencia constitucional y pronunciamientos de la Procuraduría</a></li><li><a href='#6-6-calificacion-juridica-de-la-estacion-legal-tolerable-o-p'>6.6 Calificación jurídica de la estación: legal, tolerable o permisible</a></li><li><a href='#6-7-lo-que-falta-para-cerrar-el-analisis-juridico'>6.7 Lo que falta para cerrar el análisis jurídico</a></li></ol></details></li><li><details><summary><a href='#capitulo-7-opciones-de-decision-y-ruta-de-transicion'>Capítulo 7. Opciones de decisión y ruta de transición</a></summary><ol><li><a href='#7-1-decision-recomendada-sobre-la-estacion'>7.1 Decisión recomendada sobre la estación</a></li><li><a href='#7-2-cinco-opciones-de-decision-y-sus-consecuencias'>7.2 Cinco opciones de decisión y sus consecuencias</a></li><li><a href='#7-3-lo-que-puede-decirse-de-la-valoracion-economica'>7.3 Lo que puede decirse de la valoración económica</a></li><li><a href='#7-4-ruta-de-transicion-cese-ordenado-con-fecha-cierta-en-202'>7.4 Ruta de transición: cese ordenado con fecha cierta en 2027</a></li><li><a href='#7-5-prorrogas-y-consulta-a-la-procuraduria'>7.5 Prórrogas y consulta a la Procuraduría</a></li><li><a href='#7-6-que-podria-cambiar-estas-conclusiones'>7.6 Qué podría cambiar estas conclusiones</a></li></ol></details></li><li><details><summary><a href='#capitulo-8-dimension-economica-y-social'>Capítulo 8. Dimensión económica y social</a></summary><ol><li><a href='#8-1-la-estacion-tarifas-ingresos-costos-y-personal'>8.1 La estación: tarifas, ingresos, costos y personal</a></li><li><a href='#8-2-el-sector-truchicultor-produccion-valor-y-empleo'>8.2 El sector truchicultor: producción, valor y empleo</a></li><li><a href='#8-3-el-parque-presupuesto-visitacion-y-turismo'>8.3 El parque: presupuesto, visitación y turismo</a></li><li><a href='#8-4-parametros-oficiales-y-valores-de-referencia'>8.4 Parámetros oficiales y valores de referencia</a></li><li><a href='#8-5-como-deberia-hacerse-el-analisis-costo-beneficio'>8.5 Cómo debería hacerse el análisis costo-beneficio</a></li><li><a href='#8-6-las-reservas-forestales-seguir-como-hoy-o-regularizar'>8.6 Las reservas forestales: seguir como hoy o regularizar</a></li></ol></details></li><li><details><summary><a href='#capitulo-9-normas-tecnicas-para-la-truchicultura-en-las-rese'>Capítulo 9. Normas técnicas para la truchicultura en las reservas forestales</a></summary><ol><li><a href='#9-1-reglas-de-base'>9.1 Reglas de base</a></li><li><a href='#9-2-dos-condiciones-previas-la-tenencia-de-la-tierra-y-el-pl'>9.2 Dos condiciones previas: la tenencia de la tierra y el plan de manejo</a></li><li><a href='#9-3-productores-comerciales-lo-que-ya-exige-la-ley'>9.3 Productores comerciales: lo que ya exige la ley</a></li><li><a href='#9-4-productores-comerciales-lo-que-se-propone-como-buena-pra'>9.4 Productores comerciales: lo que se propone como buena práctica</a></li><li><a href='#9-5-centros-turisticos-con-estanques-de-pesca'>9.5 Centros turísticos con estanques de pesca</a></li><li><a href='#9-6-cria-para-consumo-personal-o-familiar'>9.6 Cría para consumo personal o familiar</a></li></ol></details></li><li><details><summary><a href='#capitulo-10-bioseguridad-y-sanidad-animal-en-incubadoras-y-g'>Capítulo 10. Bioseguridad y sanidad animal en incubadoras y granjas fuera del parque</a></summary><ol><li><a href='#10-1-lo-demostrado-lo-inferido-y-lo-propuesto'>10.1 Lo demostrado, lo inferido y lo propuesto</a></li><li><a href='#10-2-la-weissellosis-primer-registro-de-un-patogeno-emergent'>10.2 La weissellosis, primer registro de un patógeno emergente de la trucha en Costa Rica</a></li><li><a href='#10-3-lo-que-no-se-sabe-sobre-otros-patogenos'>10.3 Lo que no se sabe sobre otros patógenos</a></li><li><a href='#10-4-las-ovas-importadas-requisitos-de-importacion-y-desinfe'>10.4 Las ovas importadas: requisitos de importación y desinfección</a></li><li><a href='#10-5-cuarentena-y-bioseguridad-en-la-instalacion'>10.5 Cuarentena y bioseguridad en la instalación</a></li><li><a href='#10-6-propuesta-para-una-incubadora-sustituta-y-para-las-gran'>10.6 Propuesta para una incubadora sustituta y para las granjas de las reservas</a></li></ol></details></li><li><details><summary><a href='#capitulo-11-monitoreo-y-restauracion'>Capítulo 11. Monitoreo y restauración</a></summary><ol><li><a href='#11-1-para-que-monitorear'>11.1 Para qué monitorear</a></li><li><a href='#11-2-linea-base-y-diseno-antes-despues-control-impacto-asime'>11.2 Línea base y diseño antes-después-control-impacto asimétrico</a></li><li><a href='#11-3-indicadores-con-respaldo-experimental'>11.3 Indicadores con respaldo experimental</a></li><li><a href='#11-4-control-de-la-trucha-despues-del-cese'>11.4 Control de la trucha después del cese</a></li><li><a href='#11-5-recuperacion-esperable-reconversion-del-sitio-y-restaur'>11.5 Recuperación esperable, reconversión del sitio y restauración del cauce</a></li></ol></details></li><li><details><summary><a href='#capitulo-12-documentos-por-solicitar-vacios-de-informacion-y'>Capítulo 12. Documentos por solicitar, vacíos de información y datos sin respaldo</a></summary><ol><li><a href='#12-1-documentos-que-la-administracion-debe-solicitar-formalm'>12.1 Documentos que la administración debe solicitar formalmente</a></li><li><a href='#12-2-limitaciones-y-verificaciones-pendientes'>12.2 Limitaciones y verificaciones pendientes</a></li><li><a href='#12-3-cifras-y-citas-que-circulan-sin-respaldo'>12.3 Cifras y citas que circulan sin respaldo</a></li></ol></details></li><li><a href='#consideraciones-finales'>Consideraciones finales</a></li><li><a href='#glosario'>Glosario</a></li><li><details><summary><a href='#referencias'>Referencias</a></summary><ol><li><a href='#normas-costarricenses'>Normas costarricenses</a></li><li><a href='#jurisprudencia-y-pronunciamientos'>Jurisprudencia y pronunciamientos</a></li><li><a href='#documentos-institucionales'>Documentos institucionales</a></li><li><a href='#normas-y-estandares-internacionales'>Normas y estándares internacionales</a></li><li><a href='#literatura-cientifica-y-academica'>Literatura científica y académica</a></li><li><a href='#sitios-web-institucionales-prensa-y-divulgacion'>Sitios web institucionales, prensa y divulgación</a></li></ol></details></li><li><a href='#nota-sobre-el-uso-de-inteligencia-artificial'>Nota sobre el uso de inteligencia artificial</a></li></ol></div>
+    <div id="pane-indice" role="tabpanel" aria-labelledby="tab-indice">
+      <div class="aqui-caja">
+        <p class="lugar"><span class="et">Está leyendo:</span> <span id="aqui-lugar">Portada</span></p>
+        <div class="vecinas">
+          <button type="button" id="sec-ant"><span class="d">‹ Anterior</span><span class="t" id="sec-ant-t"></span></button>
+          <button type="button" id="sec-sig" class="sig"><span class="d">Siguiente ›</span><span class="t" id="sec-sig-t"></span></button>
+        </div>
+      </div>
+      <form class="buscar-indice" id="form-buscar" role="search" action="#"><input type="search" id="buscar-indice" placeholder="Buscar una sección por palabra" aria-label="Buscar una sección en el índice" autocomplete="off" enterkeyhint="go"></form>
+      <p class="sin-result" id="sin-result" hidden>Ninguna sección del índice tiene esas palabras.</p>
+      <div class="toc-scroll" id="toc-scroll"><ol class='toc'><li class='cap'><div class='fila'><a href='#presentacion'>Presentación</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-c-0' aria-label='Ver u ocultar las secciones de Presentación'><span aria-hidden='true'>▾</span></button></div><ol id='toc-c-0' hidden><li><a href='#como-leer-las-marcas-de-verificacion'>Cómo leer las marcas de verificación</a></li><li><a href='#resumen-de-las-conclusiones'>Resumen de las conclusiones</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-1-la-especie-biologia-requerimientos-y-expansion-mu'>Capítulo 1. La especie: biología, requerimientos y expansión mundial</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-c-1' aria-label='Ver u ocultar las secciones de Capítulo 1. La especie: biología, requerimientos y expansión mundial'><span aria-hidden='true'>▾</span></button></div><ol id='toc-c-1' hidden><li><a href='#1-1-identidad-de-la-especie-y-su-condicion-de-exotica'>1.1 Identidad de la especie y su condición de exótica</a></li><li><a href='#1-2-agua-fria-oxigeno-y-caudal'>1.2 Agua fría, oxígeno y caudal</a></li><li><a href='#1-3-reproduccion-y-ciclo-de-vida'>1.3 Reproducción y ciclo de vida</a></li><li><a href='#1-4-alimentacion'>1.4 Alimentación</a></li><li><a href='#1-5-una-especie-introducida-en-casi-todo-el-mundo'>1.5 Una especie introducida en casi todo el mundo</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-2-historia-de-la-trucha-en-costa-rica-y-en-la-zona'>Capítulo 2. Historia de la trucha en Costa Rica y en la Zona de Los Santos</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-c-2' aria-label='Ver u ocultar las secciones de Capítulo 2. Historia de la trucha en Costa Rica y en la Zona de Los Santos'><span aria-hidden='true'>▾</span></button></div><ol id='toc-c-2' hidden><li><a href='#2-1-las-introducciones-de-1927-y-1928-y-la-naturalizacion'>2.1 Las introducciones de 1927 y 1928 y la naturalización</a></li><li><a href='#2-2-la-estacion-de-ojo-de-agua-y-la-institucionalidad-pesque'>2.2 La estación de Ojo de Agua y la institucionalidad pesquera</a></li><li><a href='#2-3-productores-fincas-y-produccion'>2.3 Productores, fincas y producción</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-3-el-territorio-el-parque-las-reservas-y-sus-aguas'>Capítulo 3. El territorio: el parque, las reservas y sus aguas</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-c-3' aria-label='Ver u ocultar las secciones de Capítulo 3. El territorio: el parque, las reservas y sus aguas'><span aria-hidden='true'>▾</span></button></div><ol id='toc-c-3' hidden><li><a href='#3-1-el-parque-nacional-los-quetzales'>3.1 El Parque Nacional Los Quetzales</a></li><li><a href='#3-2-las-reservas-forestales-los-santos-y-rio-macho'>3.2 Las reservas forestales Los Santos y Río Macho</a></li><li><a href='#3-3-las-areas-de-conservacion-que-administran-el-territorio'>3.3 Las áreas de conservación que administran el territorio</a></li><li><a href='#3-4-las-aguas-de-altura-quebradas-rios-y-turberas'>3.4 Las aguas de altura: quebradas, ríos y turberas</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-4-la-estacion-truchicola-ojo-de-agua-de-incopesca'>Capítulo 4. La Estación Truchícola Ojo de Agua de INCOPESCA</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-c-4' aria-label='Ver u ocultar las secciones de Capítulo 4. La Estación Truchícola Ojo de Agua de INCOPESCA'><span aria-hidden='true'>▾</span></button></div><ol id='toc-c-4' hidden><li><a href='#4-1-historia-de-la-estacion-desde-1988'>4.1 Historia de la estación desde 1988</a></li><li><a href='#4-2-el-terreno-y-su-ubicacion-dentro-del-parque'>4.2 El terreno y su ubicación dentro del parque</a></li><li><a href='#4-3-ovas-importadas-e-incubacion'>4.3 Ovas importadas e incubación</a></li><li><a href='#4-4-produccion-de-alevines'>4.4 Producción de alevines</a></li><li><a href='#4-5-tarifas-ingresos-costos-y-personal'>4.5 Tarifas, ingresos, costos y personal</a></li><li><a href='#4-6-la-auditoria-interna-y-el-registro-de-la-produccion'>4.6 La Auditoría Interna y el registro de la producción</a></li><li><a href='#4-7-los-productores-que-dependen-de-la-estacion'>4.7 Los productores que dependen de la estación</a></li><li><a href='#4-8-alternativas-de-abastecimiento-fuera-del-parque'>4.8 Alternativas de abastecimiento fuera del parque</a></li><li><a href='#4-9-el-aviso-desde-2018-y-la-discusion-del-cierre'>4.9 El aviso desde 2018 y la discusión del cierre</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-5-evidencia-cientifica-sobre-los-efectos-de-la-truc'>Capítulo 5. Evidencia científica sobre los efectos de la trucha</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-c-5' aria-label='Ver u ocultar las secciones de Capítulo 5. Evidencia científica sobre los efectos de la trucha'><span aria-hidden='true'>▾</span></button></div><ol id='toc-c-5' hidden><li><a href='#5-1-naturalizacion-de-la-trucha-en-rios-de-montana-tropicale'>5.1 Naturalización de la trucha en ríos de montaña tropicales y templados</a></li><li><a href='#5-2-evidencia-de-costa-rica-la-estacion-y-el-alto-savegre'>5.2 Evidencia de Costa Rica: la estación y el alto Savegre</a></li><li><a href='#5-3-efectos-sobre-peces-nativos'>5.3 Efectos sobre peces nativos</a></li><li><a href='#5-4-efectos-sobre-invertebrados-acuaticos'>5.4 Efectos sobre invertebrados acuáticos</a></li><li><a href='#5-5-efectos-sobre-anfibios'>5.5 Efectos sobre anfibios</a></li><li><a href='#5-6-efectos-sobre-los-procesos-del-ecosistema-y-los-subsidio'>5.6 Efectos sobre los procesos del ecosistema y los subsidios hacia el bosque</a></li><li><a href='#5-7-efluentes-de-las-granjas-truchicolas'>5.7 Efluentes de las granjas truchícolas</a></li><li><a href='#5-8-la-estacion-como-fuente-de-propagulos-linajes-de-criader'>5.8 La estación como fuente de propágulos, linajes de criadero, patógenos y resistencias</a></li><li><a href='#5-9-captacion-de-agua-y-reduccion-del-caudal'>5.9 Captación de agua y reducción del caudal</a></li><li><a href='#5-10-clima-y-distribucion-termica-de-la-trucha'>5.10 Clima y distribución térmica de la trucha</a></li><li><a href='#5-11-erradicacion-control-y-recuperacion-de-la-fauna'>5.11 Erradicación, control y recuperación de la fauna</a></li><li><a href='#5-12-balance-de-la-evidencia-para-la-toma-de-decisiones'>5.12 Balance de la evidencia para la toma de decisiones</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-6-marco-juridico'>Capítulo 6. Marco jurídico</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-c-6' aria-label='Ver u ocultar las secciones de Capítulo 6. Marco jurídico'><span aria-hidden='true'>▾</span></button></div><ol id='toc-c-6' hidden><li><a href='#6-1-la-ley-de-creacion-del-servicio-de-parques-nacionales-y'>6.1 La Ley de Creación del Servicio de Parques Nacionales y el decreto del PNLQ</a></li><li><a href='#6-2-la-ley-de-pesca-y-acuicultura-y-su-reglamento'>6.2 La Ley de Pesca y Acuicultura y su reglamento</a></li><li><a href='#6-3-ley-forestal-ley-organica-del-ambiente-ley-de-biodiversi'>6.3 Ley Forestal, Ley Orgánica del Ambiente, Ley de Biodiversidad y Ley de Aguas</a></li><li><a href='#6-4-la-ley-de-incopesca-la-ley-10963-y-la-condicion-de-espec'>6.4 La ley de INCOPESCA, la Ley 10963 y la condición de especie exótica</a></li><li><a href='#6-5-jurisprudencia-constitucional-y-pronunciamientos-de-la-p'>6.5 Jurisprudencia constitucional y pronunciamientos de la Procuraduría</a></li><li><a href='#6-6-calificacion-juridica-de-la-estacion-legal-tolerable-o-p'>6.6 Calificación jurídica de la estación: legal, tolerable o permisible</a></li><li><a href='#6-7-lo-que-falta-para-cerrar-el-analisis-juridico'>6.7 Lo que falta para cerrar el análisis jurídico</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-7-opciones-de-decision-y-ruta-de-transicion'>Capítulo 7. Opciones de decisión y ruta de transición</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-c-7' aria-label='Ver u ocultar las secciones de Capítulo 7. Opciones de decisión y ruta de transición'><span aria-hidden='true'>▾</span></button></div><ol id='toc-c-7' hidden><li><a href='#7-1-decision-recomendada-sobre-la-estacion'>7.1 Decisión recomendada sobre la estación</a></li><li><a href='#7-2-cinco-opciones-de-decision-y-sus-consecuencias'>7.2 Cinco opciones de decisión y sus consecuencias</a></li><li><a href='#7-3-lo-que-puede-decirse-de-la-valoracion-economica'>7.3 Lo que puede decirse de la valoración económica</a></li><li><a href='#7-4-ruta-de-transicion-cese-ordenado-con-fecha-cierta-en-202'>7.4 Ruta de transición: cese ordenado con fecha cierta en 2027</a></li><li><a href='#7-5-prorrogas-y-consulta-a-la-procuraduria'>7.5 Prórrogas y consulta a la Procuraduría</a></li><li><a href='#7-6-que-podria-cambiar-estas-conclusiones'>7.6 Qué podría cambiar estas conclusiones</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-8-dimension-economica-y-social'>Capítulo 8. Dimensión económica y social</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-c-8' aria-label='Ver u ocultar las secciones de Capítulo 8. Dimensión económica y social'><span aria-hidden='true'>▾</span></button></div><ol id='toc-c-8' hidden><li><a href='#8-1-la-estacion-tarifas-ingresos-costos-y-personal'>8.1 La estación: tarifas, ingresos, costos y personal</a></li><li><a href='#8-2-el-sector-truchicultor-produccion-valor-y-empleo'>8.2 El sector truchicultor: producción, valor y empleo</a></li><li><a href='#8-3-el-parque-presupuesto-visitacion-y-turismo'>8.3 El parque: presupuesto, visitación y turismo</a></li><li><a href='#8-4-parametros-oficiales-y-valores-de-referencia'>8.4 Parámetros oficiales y valores de referencia</a></li><li><a href='#8-5-como-deberia-hacerse-el-analisis-costo-beneficio'>8.5 Cómo debería hacerse el análisis costo-beneficio</a></li><li><a href='#8-6-las-reservas-forestales-seguir-como-hoy-o-regularizar'>8.6 Las reservas forestales: seguir como hoy o regularizar</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-9-normas-tecnicas-para-la-truchicultura-en-las-rese'>Capítulo 9. Normas técnicas para la truchicultura en las reservas forestales</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-c-9' aria-label='Ver u ocultar las secciones de Capítulo 9. Normas técnicas para la truchicultura en las reservas forestales'><span aria-hidden='true'>▾</span></button></div><ol id='toc-c-9' hidden><li><a href='#9-1-reglas-de-base'>9.1 Reglas de base</a></li><li><a href='#9-2-dos-condiciones-previas-la-tenencia-de-la-tierra-y-el-pl'>9.2 Dos condiciones previas: la tenencia de la tierra y el plan de manejo</a></li><li><a href='#9-3-productores-comerciales-lo-que-ya-exige-la-ley'>9.3 Productores comerciales: lo que ya exige la ley</a></li><li><a href='#9-4-productores-comerciales-lo-que-se-propone-como-buena-pra'>9.4 Productores comerciales: lo que se propone como buena práctica</a></li><li><a href='#9-5-centros-turisticos-con-estanques-de-pesca'>9.5 Centros turísticos con estanques de pesca</a></li><li><a href='#9-6-cria-para-consumo-personal-o-familiar'>9.6 Cría para consumo personal o familiar</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-10-bioseguridad-y-sanidad-animal-en-incubadoras-y-g'>Capítulo 10. Bioseguridad y sanidad animal en incubadoras y granjas fuera del parque</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-c-10' aria-label='Ver u ocultar las secciones de Capítulo 10. Bioseguridad y sanidad animal en incubadoras y granjas fuera del parque'><span aria-hidden='true'>▾</span></button></div><ol id='toc-c-10' hidden><li><a href='#10-1-lo-demostrado-lo-inferido-y-lo-propuesto'>10.1 Lo demostrado, lo inferido y lo propuesto</a></li><li><a href='#10-2-la-weissellosis-primer-registro-de-un-patogeno-emergent'>10.2 La weissellosis, primer registro de un patógeno emergente de la trucha en Costa Rica</a></li><li><a href='#10-3-lo-que-no-se-sabe-sobre-otros-patogenos'>10.3 Lo que no se sabe sobre otros patógenos</a></li><li><a href='#10-4-las-ovas-importadas-requisitos-de-importacion-y-desinfe'>10.4 Las ovas importadas: requisitos de importación y desinfección</a></li><li><a href='#10-5-cuarentena-y-bioseguridad-en-la-instalacion'>10.5 Cuarentena y bioseguridad en la instalación</a></li><li><a href='#10-6-propuesta-para-una-incubadora-sustituta-y-para-las-gran'>10.6 Propuesta para una incubadora sustituta y para las granjas de las reservas</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-11-monitoreo-y-restauracion'>Capítulo 11. Monitoreo y restauración</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-c-11' aria-label='Ver u ocultar las secciones de Capítulo 11. Monitoreo y restauración'><span aria-hidden='true'>▾</span></button></div><ol id='toc-c-11' hidden><li><a href='#11-1-para-que-monitorear'>11.1 Para qué monitorear</a></li><li><a href='#11-2-linea-base-y-diseno-antes-despues-control-impacto-asime'>11.2 Línea base y diseño antes-después-control-impacto asimétrico</a></li><li><a href='#11-3-indicadores-con-respaldo-experimental'>11.3 Indicadores con respaldo experimental</a></li><li><a href='#11-4-control-de-la-trucha-despues-del-cese'>11.4 Control de la trucha después del cese</a></li><li><a href='#11-5-recuperacion-esperable-reconversion-del-sitio-y-restaur'>11.5 Recuperación esperable, reconversión del sitio y restauración del cauce</a></li></ol></li><li class='cap'><div class='fila'><a href='#capitulo-12-documentos-por-solicitar-vacios-de-informacion-y'>Capítulo 12. Documentos por solicitar, vacíos de información y datos sin respaldo</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-c-12' aria-label='Ver u ocultar las secciones de Capítulo 12. Documentos por solicitar, vacíos de información y datos sin respaldo'><span aria-hidden='true'>▾</span></button></div><ol id='toc-c-12' hidden><li><a href='#12-1-documentos-que-la-administracion-debe-solicitar-formalm'>12.1 Documentos que la administración debe solicitar formalmente</a></li><li><a href='#12-2-limitaciones-y-verificaciones-pendientes'>12.2 Limitaciones y verificaciones pendientes</a></li><li><a href='#12-3-cifras-y-citas-que-circulan-sin-respaldo'>12.3 Cifras y citas que circulan sin respaldo</a></li></ol></li><li class='cap'><div class='fila'><a href='#consideraciones-finales'>Consideraciones finales</a></div></li><li class='cap'><div class='fila'><a href='#glosario'>Glosario</a></div></li><li class='cap'><div class='fila'><a href='#referencias'>Referencias</a><button type='button' class='desplegar' aria-expanded='false' aria-controls='toc-c-15' aria-label='Ver u ocultar las secciones de Referencias'><span aria-hidden='true'>▾</span></button></div><ol id='toc-c-15' hidden><li><a href='#normas-costarricenses'>Normas costarricenses</a></li><li><a href='#jurisprudencia-y-pronunciamientos'>Jurisprudencia y pronunciamientos</a></li><li><a href='#documentos-institucionales'>Documentos institucionales</a></li><li><a href='#normas-y-estandares-internacionales'>Normas y estándares internacionales</a></li><li><a href='#literatura-cientifica-y-academica'>Literatura científica y académica</a></li><li><a href='#sitios-web-institucionales-prensa-y-divulgacion'>Sitios web institucionales, prensa y divulgación</a></li></ol></li><li class='cap'><div class='fila'><a href='#nota-sobre-el-uso-de-inteligencia-artificial'>Nota sobre el uso de inteligencia artificial</a></div></li></ol></div>
+    </div>
     <div id="pane-marcas" role="tabpanel" aria-labelledby="tab-marcas" hidden><ol class="lista-anot" id="lista-marcas"></ol></div>
     <div id="pane-notas" role="tabpanel" aria-labelledby="tab-notas" hidden><ol class="lista-anot" id="lista-notas"></ol></div>
     <div class="guardado" id="guardado" hidden>
@@ -1244,7 +1284,7 @@ font:600 14.5px/1.4 "Sofia Sans",system-ui,sans-serif;box-shadow:0 6px 20px rgba
   </div>
 </div>
 <div class="aviso" id="aviso" role="status" hidden></div>
-<button class="volver" id="volver" type="button">↩ Volver al texto</button>
+<div class="volver" id="volver-caja"><button id="volver" type="button">↩ Volver al texto</button><button class="x" id="volver-x" type="button" aria-label="Ocultar el botón para volver">✕</button></div>
 <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Figura ampliada">
   <div class="cab"><span></span><button class="zoom-btn" type="button">Acercar</button><button class="cerrar-visor" type="button">Cerrar</button></div>
   <div class="lienzo"><img alt=""></div>
@@ -1392,7 +1432,12 @@ font:600 14.5px/1.4 "Sofia Sans",system-ui,sans-serif;box-shadow:0 6px 20px rgba
   $('#btn-ajustes').addEventListener('click', () => abrirHoja($('#ajustes')));
 
   // ---------- Panel de navegación: índice, marcadores, notas ----------
+  const volverCaja = $('#volver-caja'), volver = $('#volver');
+  let origen = null;
+  const ponerVuelta = (o, texto) => { origen = o; volver.textContent = texto; volverCaja.classList.add('ver'); };
+  const quitarVuelta = () => { origen = null; volverCaja.classList.remove('ver'); };
   const cajon = $('#cajon');
+  const navCajon = cajon.querySelector('nav');
   const tabs = { indice: $('#tab-indice'), marcas: $('#tab-marcas'), notas: $('#tab-notas') };
   const panes = { indice: $('#pane-indice'), marcas: $('#pane-marcas'), notas: $('#pane-notas') };
   const elegirTab = nombre => {
@@ -1401,78 +1446,232 @@ font:600 14.5px/1.4 "Sofia Sans",system-ui,sans-serif;box-shadow:0 6px 20px rgba
       panes[k].hidden = k !== nombre;
     }
     $('#guardado').hidden = nombre === 'indice';
+    navCajon.classList.toggle('modo-indice', nombre === 'indice');
   };
   for (const k in tabs) tabs[k].addEventListener('click', () => elegirTab(k));
-  const marcarActual = () => {
-    const tocs = panes.indice;
-    for (const li of tocs.querySelectorAll('.actual')) li.classList.remove('actual');
-    const { h1, h2 } = posicionActual();
-    let objetivo = null;
-    if (h1) {
-      const a1 = tocs.querySelector(`a[href="#${CSS.escape(h1.id)}"]`);
-      if (a1) {
-        const li1 = a1.closest('li');
-        const det = li1 && li1.querySelector('details');
-        if (det) det.open = true;
-        objetivo = li1;
-        if (li1) li1.classList.add('actual');
-      }
-    }
-    if (h2) {
-      const a2 = tocs.querySelector(`a[href="#${CSS.escape(h2.id)}"]`);
-      if (a2) { const li2 = a2.closest('li'); li2.classList.add('actual'); objetivo = li2; }
-    }
-    if (objetivo) setTimeout(() => objetivo.scrollIntoView({ block: 'center' }), 40);
+  // Índice: cada capítulo con su botón para desplegar las secciones
+  const tocScroll = $('#toc-scroll');
+  const sinAcentos = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const desplegar = (li, si) => {
+    const b = li.querySelector('.desplegar'), ol = li.querySelector('ol');
+    if (!b || !ol) return;
+    ol.hidden = !si; b.setAttribute('aria-expanded', String(si));
   };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('.toc .desplegar');
+    if (!b) return;
+    e.preventDefault();
+    desplegar(b.closest('li'), b.getAttribute('aria-expanded') !== 'true');
+  });
+  const capsIndice = () => [...panes.indice.querySelectorAll('.toc > li')];
+  const liDe = h => {
+    const a = h && [...panes.indice.querySelectorAll('.toc a')].find(x => x.getAttribute('href') === '#' + h.id);
+    return a ? a.closest('li') : null;
+  };
+  // Buscador de secciones (sin distinguir tildes ni mayúsculas)
+  const buscador = $('#buscar-indice'), sinRes = $('#sin-result');
+  const palabras = () => sinAcentos(buscador.value).split(/\s+/).filter(Boolean);
+  const buscando = () => palabras().length > 0;
+  const filtrar = () => {
+    const ps = palabras();
+    const coincide = t => ps.every(p => sinAcentos(t).includes(p));
+    let hay = false;
+    for (const cap of capsIndice()) {
+      const subsLi = [...cap.querySelectorAll('ol > li')];
+      if (!ps.length) {
+        cap.classList.remove('oculto');
+        for (const x of subsLi) x.classList.remove('oculto');
+        continue;
+      }
+      const capOk = coincide(cap.querySelector('a').textContent);
+      let algunaSub = false;
+      for (const x of subsLi) {
+        const ok = coincide(x.textContent);
+        if (ok) algunaSub = true;
+        x.classList.toggle('oculto', !(ok || capOk));
+      }
+      cap.classList.toggle('oculto', !(capOk || algunaSub));
+      desplegar(cap, algunaSub);
+      if (capOk || algunaSub) hay = true;
+    }
+    sinRes.hidden = !ps.length || hay;
+    if (!ps.length) marcarActual(false);
+  };
+  buscador.addEventListener('input', filtrar);
+  buscador.addEventListener('search', filtrar);
+  $('#form-buscar').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!buscando()) return;
+    for (const cap of capsIndice()) {
+      if (cap.classList.contains('oculto')) continue;
+      const ol = cap.querySelector('ol');
+      const sub = ol && !ol.hidden ? [...ol.children].find(x => !x.classList.contains('oculto')) : null;
+      const a = (sub || cap).querySelector('a');
+      const el = a && document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+      if (el) { buscador.blur(); saltar(el); }
+      return;
+    }
+  });
+  const limpiarBusqueda = () => { if (buscador.value) { buscador.value = ''; filtrar(); } };
+  // Sección actual, «Está leyendo» y secciones vecinas
+  const tituloDe = h => h ? h.textContent.replace(/\s+/g, ' ').trim() : '';
+  const marcarActual = (centrar = true) => {
+    for (const li of panes.indice.querySelectorAll('.toc .actual, .toc .aqui')) li.classList.remove('actual', 'aqui');
+    const { h1, h2 } = posicionActual();
+    const li1 = liDe(h1), li2 = liDe(h2);
+    if (!buscando()) for (const c of capsIndice()) desplegar(c, c === li1);
+    if (li1) li1.classList.add('actual');
+    if (li2) li2.classList.add('actual');
+    const aqui = li2 || li1;
+    if (aqui) aqui.classList.add('aqui');
+    $('#aqui-lugar').textContent = h2 ? tituloDe(h2) + ' (' + cortoCap(h1) + ')' : (h1 ? tituloDe(h1) : 'Portada');
+    const { ant, sig } = vecinas();
+    $('#sec-ant').disabled = !ant; $('#sec-ant-t').textContent = ant ? tituloDe(ant) : 'Está al inicio';
+    $('#sec-sig').disabled = !sig; $('#sec-sig-t').textContent = sig ? tituloDe(sig) : 'Es la última sección';
+    if (centrar && aqui && !buscando()) {
+      const fila = li2 || li1.querySelector('.fila') || li1;
+      requestAnimationFrame(() => {
+        const r = fila.getBoundingClientRect(), n = tocScroll.getBoundingClientRect();
+        tocScroll.scrollTop += (r.top - n.top) - Math.max(0, (tocScroll.clientHeight - r.height) / 2);
+      });
+    }
+  };
+  $('#sec-ant').addEventListener('click', () => { const v = vecinas(); if (v.ant) saltar(v.ant); });
+  $('#sec-sig').addEventListener('click', () => { const v = vecinas(); if (v.sig) saltar(v.sig); });
+
+  // Botón atrás del teléfono: cierra el panel y, después de un salto, vuelve a donde estaba
+  const estadoConY = () => Object.assign({}, history.state || {}, { y: Math.round(window.scrollY) });
+  const guardarEstado = () => {
+    try { if (!(history.state && history.state.cajon)) history.replaceState(estadoConY(), ''); } catch (e) {}
+  };
+  try { if (history.state && history.state.cajon) history.replaceState({}, ''); } catch (e) {}
+  let atrasPropio = false;
   const abrir = (tab = 'indice') => {
     deseleccionar();
     elegirTab(tab);
+    const yaAbierto = cajon.classList.contains('abierto');
     cajon.classList.add('abierto');
-    if (tab === 'indice') marcarActual();
+    if (!yaAbierto && !(history.state && history.state.cajon)) {
+      guardarEstado();
+      try { history.pushState({ cajon: 1 }, ''); } catch (e) {}
+    }
+    if (tab === 'indice') { buscador.value = ''; filtrar(); marcarActual(); }
     $('#cajon .cerrar').focus();
   };
-  const cerrar = () => cajon.classList.remove('abierto');
+  // Cerrar sin moverse del lugar de lectura
+  const cerrar = () => {
+    if (!cajon.classList.contains('abierto')) return;
+    cajon.classList.remove('abierto');
+    if (history.state && history.state.cajon) { atrasPropio = true; try { history.back(); } catch (e) { atrasPropio = false; } }
+  };
+  // Cerrar porque se va a otro punto del libro: el lugar anterior queda en el historial
+  const cerrarParaSaltar = hash => {
+    cajon.classList.remove('abierto');
+    try {
+      if (history.state && history.state.cajon) history.replaceState({ salto: 1 }, '', hash || undefined);
+      else if (hash) { guardarEstado(); history.pushState({ salto: 1 }, '', hash); }
+    } catch (e) {}
+  };
+  addEventListener('popstate', e => {
+    if (atrasPropio) { atrasPropio = false; return; }
+    if (cajon.classList.contains('abierto')) { cajon.classList.remove('abierto'); return; }
+    const st = e.state;
+    if (st && typeof st.y === 'number') {
+      requestAnimationFrame(() => { if (Math.abs(window.scrollY - st.y) > 2) window.scrollTo({ top: st.y }); });
+      quitarVuelta();
+    }
+  });
   $('#btn-indice').addEventListener('click', () => abrir('indice'));
   $('#cap-actual').addEventListener('click', () => abrir('indice'));
   $('#btn-marcas').addEventListener('click', () => abrir('marcas'));
   for (const b of $$('.abrir-indice')) b.addEventListener('click', () => abrir('indice'));
   $('#cajon .velo').addEventListener('click', cerrar);
   $('#cajon .cerrar').addEventListener('click', cerrar);
-  panes.indice.addEventListener('click', e => { if (e.target.closest('a')) cerrar(); });
+  panes.indice.addEventListener('click', e => {
+    const a = e.target.closest('.toc a[href^="#"]');
+    if (!a) return;
+    const el = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    if (!el) { cerrar(); return; }
+    e.preventDefault();
+    saltar(el);
+  });
 
   // ---------- Capítulo actual y barra de avance ----------
   const main = $('main');
   const caps = $$('main > h1');
   const subs = $$('main > h2:not(#indice-general)');
   const etiqueta = $('#cap-actual'), barra = $('#avance i');
+  const secs = $$('main > h1, main > h2:not(#indice-general)');
+  const cabecera = $('header.barra');
+  let ALTO = 60;
+  const medirCabecera = () => { const h = cabecera.getBoundingClientRect().height; ALTO = h > 20 ? h : 60; };
+  const margenLectura = () => ALTO + 16;
+  const cortoCap = h => { const t = tituloDe(h), m = /^Capítulo (\d+)/.exec(t); return m ? 'Capítulo ' + m[1] : t; };
   const posicionActual = () => {
-    const y = window.scrollY + 70;
+    const y = window.scrollY + margenLectura();
     let h1 = null, h2 = null;
     for (const c of caps) if (c.offsetTop <= y) h1 = c;
     if (h1) for (const c of subs) if (c.offsetTop <= y && c.offsetTop >= h1.offsetTop) h2 = c;
     return { h1, h2 };
   };
   let pend = false, posT = null;
+  const idxActual = () => {
+    const y = window.scrollY + margenLectura();
+    let i = -1;
+    for (let k = 0; k < secs.length; k++) { if (secs[k].offsetTop <= y) i = k; else break; }
+    return i;
+  };
+  const vecinas = () => { const i = idxActual(); return { ant: i > 0 ? secs[i - 1] : null, sig: secs[i + 1] || null }; };
+  const posicionar = el => {
+    window.scrollTo({ top: Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY - ALTO - 8)) });
+  };
+  const etiquetaVuelta = () => {
+    const { h1, h2 } = posicionActual();
+    const m2 = h2 && /^(\d+\.\d+)/.exec(tituloDe(h2));
+    if (m2) return '↩ Volver a la sección ' + m2[1];
+    const m1 = h1 && /^Capítulo (\d+)/.exec(tituloDe(h1));
+    if (m1) return '↩ Volver al capítulo ' + m1[1];
+    if (h1) { const t = tituloDe(h1); return '↩ Volver a «' + (t.length > 24 ? t.slice(0, 22) + '…' : t) + '»'; }
+    return '↩ Volver a donde estaba';
+  };
+  // Ir a un capítulo o sección desde el panel, recordando el lugar de lectura
+  const saltar = el => {
+    if (!el) return;
+    const y0 = Math.round(window.scrollY), txt0 = etiquetaVuelta();
+    deseleccionar();
+    limpiarBusqueda();
+    cerrarParaSaltar('#' + el.id);
+    posicionar(el);
+    el.classList.remove('destello'); void el.offsetWidth; el.classList.add('destello');
+    ponerVuelta({ y: y0 }, txt0);
+    medir();
+  };
   const medir = () => {
     pend = false;
-    const y = window.scrollY + 70;
+    const y = window.scrollY + margenLectura();
     let i = -1;
     for (let k = 0; k < caps.length; k++) if (caps[k].offsetTop <= y) i = k;
     if (i < 0) { etiqueta.textContent = 'Portada'; barra.style.width = '0%'; return; }
     const ini = caps[i].offsetTop;
     const fin = i + 1 < caps.length ? caps[i + 1].offsetTop : document.body.scrollHeight - window.innerHeight + 70;
     const p = Math.max(0, Math.min(1, (y - ini) / Math.max(1, fin - ini)));
-    etiqueta.textContent = caps[i].textContent;
+    let sub = null;
+    for (const c of subs) { if (c.offsetTop > y) break; if (c.offsetTop >= ini) sub = c; }
+    etiqueta.textContent = sub ? (/^\d/.test(tituloDe(sub)) ? tituloDe(sub) : cortoCap(caps[i]) + ' · ' + tituloDe(sub)) : tituloDe(caps[i]);
     barra.style.width = (p * 100).toFixed(1) + '%';
     clearTimeout(posT);
-    posT = setTimeout(() => { try { store && store.setItem('trucha-pos', String(Math.round(window.scrollY))); } catch (e) {} }, 400);
+    posT = setTimeout(() => {
+      try { store && store.setItem('trucha-pos', String(Math.round(window.scrollY))); } catch (e) {}
+      if (!cajon.classList.contains('abierto')) guardarEstado();
+    }, 400);
     if (!aj.visto && aj.tocar) {
       aj.visto = true; guardar(AJ_KEY, aj);
       avisar('Toque un párrafo para ponerle un marcador o una nota. Con «Aa» cambia el tema y el tamaño de letra.', 7000);
     }
   };
   addEventListener('scroll', () => { if (!pend) { pend = true; requestAnimationFrame(medir); } }, { passive: true });
-  addEventListener('resize', medir);
+  addEventListener('resize', () => { medirCabecera(); medir(); });
+  medirCabecera();
 
   // Seguir leyendo donde quedó
   let pos = 0;
@@ -1625,7 +1824,7 @@ font:600 14.5px/1.4 "Sofia Sans",system-ui,sans-serif;box-shadow:0 6px 20px rgba
       if (u) {
         const o = document.createElement('button');
         o.type = 'button'; o.className = 'item-oir'; o.textContent = '▶ Escuchar desde aquí';
-        o.addEventListener('click', () => { cerrar(); lector.iniciar(u.el); });
+        o.addEventListener('click', () => { cerrarParaSaltar(); lector.iniciar(u.el); });
         li.append(o);
       }
       ol.append(li);
@@ -1751,7 +1950,8 @@ font:600 14.5px/1.4 "Sofia Sans",system-ui,sans-serif;box-shadow:0 6px 20px rgba
     $('#nf-sig').disabled = nav.i >= arr.length - 1;
   };
   const irA = (tipo, i) => {
-    cerrar();
+    const y0 = Math.round(window.scrollY), txt0 = etiquetaVuelta(), dePanel = cajon.classList.contains('abierto');
+    cerrarParaSaltar();
     deseleccionar();
     nav = { tipo, i };
     const it = listaDe(tipo)[i];
@@ -1759,6 +1959,7 @@ font:600 14.5px/1.4 "Sofia Sans",system-ui,sans-serif;box-shadow:0 6px 20px rgba
     if (u) mostrar(u.el);
     navflot.hidden = false; document.body.classList.add('con-nav');
     actualizarNav();
+    if (dePanel) ponerVuelta({ y: y0 }, txt0);
   };
   const paso = d => {
     if (!nav) return;
@@ -1917,21 +2118,26 @@ font:600 14.5px/1.4 "Sofia Sans",system-ui,sans-serif;box-shadow:0 6px 20px rgba
   }
 
   // ---------- Citas: ir a la referencia y volver ----------
-  const volver = $('#volver');
-  let origen = null;
   document.addEventListener('click', e => {
-    const c = e.target.closest('a.cita');
-    if (c) { origen = c.id; volver.classList.add('ver'); }
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.closest('#cajon') || a.closest('.portada') || a.getAttribute('href').length < 2) return;
+    guardarEstado();
+    if (a.classList.contains('cita') && a.id) ponerVuelta({ id: a.id }, '↩ Volver al texto');
+    else ponerVuelta({ y: Math.round(window.scrollY) }, etiquetaVuelta());
   });
   volver.addEventListener('click', () => {
-    if (origen) {
-      const el = document.getElementById(origen);
+    const o = origen;
+    quitarVuelta();
+    if (!o) return;
+    if (o.id) {
+      const el = document.getElementById(o.id);
       if (el) el.scrollIntoView({ block: 'center' });
-      history.replaceState(null, '', '#' + origen);
+      try { history.replaceState(estadoConY(), '', '#' + o.id); } catch (e) {}
+    } else {
+      window.scrollTo({ top: o.y });
     }
-    volver.classList.remove('ver');
-    origen = null;
   });
+  $('#volver-x').addEventListener('click', quitarVuelta);
 
   // ---------- Visor de figuras ----------
   const visor = $('#visor'), vImg = $('#visor img'), vTit = $('#visor .cab span');

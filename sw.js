@@ -1,6 +1,6 @@
 // Guardado sin conexión del libro «La trucha arcoíris en el PN Los Quetzales».
 // Cambiar VERSION en cada publicación para que los teléfonos tomen la nueva copia.
-const VERSION = 'trucha-pnlq-v4';
+const VERSION = 'trucha-pnlq-v5';
 const ARCHIVOS = [
   "./index.html",
   "./manifest.webmanifest",
